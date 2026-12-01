@@ -169,6 +169,9 @@ Band 3 (bottom):
 
 For follow-up edits, specify what to preserve ("preserve every element,
 position, arrow, icon, color, and label") followed by the exact modification.
+After the edit, fold the change into the standalone prompt in
+`docs/figures/<slug>.prompt.txt` in place so it describes the current figure
+without incremental edit wording or edit history.
 
 ## Asset and documentation workflow
 
@@ -178,8 +181,9 @@ position, arrow, icon, color, and label") followed by the exact modification.
 - **WebP compression:** Convert raster outputs to WebP using `cwebp -q 90`
   (e.g. `cwebp -q 90 generated.jpg -o docs/figures/<slug>.webp`).
 
-- **Prompt persistence:** Always save the exact prompt used in a companion
-  `docs/figures/<slug>.prompt.txt` file alongside the WebP asset.
+- **Prompt persistence:** Keep one standalone prompt describing the current
+  figure in `docs/figures/<slug>.prompt.txt`, updating it in place after
+  follow-up edits rather than keeping separate edit prompts or edit history.
 
 - **Vector diagrams:** Hand-author SVG only when vector scalability and
   editable source text are specifically required (e.g. `docs/figures/cran-release.svg`).
