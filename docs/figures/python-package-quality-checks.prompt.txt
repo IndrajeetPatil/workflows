@@ -1,1 +1,29 @@
-Edit this existing documentation infographic while matching its exact editorial design. Preserve the warm paper canvas #faf8f4, Fraunces-like serif title and band headings, Hanken-like sans labels, near-black ink #201d18, muted ink #5d574c, fine warm-grey dividers #e3ded2, deep teal #14584d outline icons and arrows, three horizontal bands, margins, scale, typography, icon line weight, whitespace, and overall composition. Keep the title exactly “Python package quality checks”. Change ONLY the middle band so it documents both the Python test matrix and the separate mutation-testing workflow. Left heading exactly: “Tests & mutation testing”. Left summary exactly: “Cross-platform tests, strict coverage, and optional mutation analysis”. Right flow has exactly three steps and thin teal arrows: “Matrix tests” with note “Ubuntu 3.12–3.15 · macOS & Windows 3.15”; “Coverage gate” with note “pytest · 100% line coverage”; “Mutation tests” with note “On demand or scheduled · mutmut report”. Use suitable teal outline icons for platform matrix, coverage, and mutation testing. Keep the top and bottom bands exactly as in the reference, with their labels and layout unchanged. No other text, no new panels, no shadows, gradients, texture, 3D, footer, or decoration. Ensure every label is spelled exactly and legible.
+Use case: infographic-diagram. Asset type: documentation diagram for reusable GitHub Actions workflows. Landscape 3:2, flat canvas warm paper #faf8f4, ink #201d18, muted ink #5d574c, fine hairlines #e3ded2, sparse accent deep teal #14584d for check paths, muted rust #9a3d2e only for failure stops. Fraunces-like serif title and band headings, Hanken-like sans labels, generous whitespace, flat teal outline icons, thin orthogonal arrows. Match the reference style of flat warm-paper editorial documentation diagrams from indrapatil.com. No shadows, gradients, texture, 3D, cards, boxed panels, emoji, decorative footers, ordinal numbering, or invented statistics.
+
+Title exactly: 'Python package quality checks'
+
+Layout: Three horizontal bands separated by fine horizontal hairlines (#e3ded2), each band having its heading and a one-line muted summary on the left, and its unboxed three-step flow on the right connected by thin orthogonal teal arrows (#14584d), with a teal outline icon centred above each step.
+
+Band 1 (top):
+- Left heading: 'Environment & static checks'
+- Left summary: 'Lock runtimes, enforce static checks, and verify package build'
+- Right flow:
+  'Owner guard' (person outline icon; underneath note: 'Restricts to IndrajeetPatil') →
+  'Locked dependencies' (stacked database cylinder icon; underneath note: 'uv sync --locked · frozen dev env') →
+  'Static QA & build' (hexagon with check mark icon; underneath note: 'make qa · uv build package')
+
+Band 2 (middle):
+- Left heading: 'Tests & mutation testing'
+- Left summary: 'Cross-platform tests, strict coverage, and optional mutation analysis'
+- Right flow:
+  'Matrix tests' (platform matrix grid icon; underneath note: 'Ubuntu 3.12–3.15 · macOS & Windows 3.15') →
+  'Coverage gate' (shield with check mark icon; underneath note: 'pytest · 100% line coverage') →
+  'Mutation tests' (Erlenmeyer flask with bubbles icon; underneath note: 'On demand or scheduled · mutmut report')
+
+Band 3 (bottom):
+- Left heading: 'Benchmarks & documentation'
+- Left summary: 'Track CPU performance and publish verified documentation'
+- Right flow:
+  'CodSpeed benchmarks' (speedometer gauge icon; underneath note: 'CPU simulation · short-lived OIDC upload') →
+  'Doc build' (document page icon; underneath note: 'zensical build site') →
+  'Isolated deploy' (document page icon; underneath note: 'PRs read-only · push deploys to Pages')
