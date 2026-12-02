@@ -65,7 +65,7 @@ matching `NEWS.md` section from that same commit.
 ## Benchmarks
 
 `r-benchmarks.yaml` runs the caller's `codspeed.yml` executable targets on
-Ubuntu 24.04 with R 4.6.1. It installs hard dependencies and optional tools
+Ubuntu 24.04 with R 4.6.2. It installs hard dependencies and optional tools
 from `Config/Needs/benchmark`, installs the checkout, records loaded package
 versions with `sessionInfo()`, and runs the official CodSpeed action in CPU
 simulation mode with subprocess tracking. BLAS and OpenMP use one thread.

@@ -51,7 +51,7 @@ jobs:
           upgrade: "TRUE"
 
       - name: Install RevealJS accessibility extension
-        run: quarto add https://github.com/mcanouil/quarto-revealjs-a11y/archive/6700ffd9ed11e1475474ab47e7c61580f1f22b9f.zip --no-prompt # 0.3.0
+        run: quarto add https://github.com/mcanouil/quarto-revealjs-a11y/archive/9ae198adf1180a344f4dc30cb452d3f0f23b7ecd.zip --no-prompt # 0.3.3
 
       - name: Turn R warnings into errors
         run: |
