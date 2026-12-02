@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
 
       - name: Set up Python
         run: uv python install --color=always
@@ -48,7 +48,7 @@ jobs:
         run: uv sync --frozen --no-install-project --color=always
 
       - name: Install RevealJS accessibility extension
-        run: quarto add https://github.com/mcanouil/quarto-revealjs-a11y/archive/6700ffd9ed11e1475474ab47e7c61580f1f22b9f.zip --no-prompt # 0.3.0
+        run: quarto add https://github.com/mcanouil/quarto-revealjs-a11y/archive/9ae198adf1180a344f4dc30cb452d3f0f23b7ecd.zip --no-prompt # 0.3.3
 
       - name: Install RevealJS read-aloud extension
         run: quarto add https://github.com/IndrajeetPatil/quarto-read-aloud/archive/68d867b978fab85cc6b949a8de5306434c16572d.zip --no-prompt # v0.3.1

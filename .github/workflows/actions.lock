@@ -11,7 +11,7 @@ workflows:
         - 'actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d'
         - 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346'
         - 'actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9'
-        - 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d'
+        - 'astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e'
         - 'quarto-dev/quarto-actions@8a96df13519ee81fd526f2dfca5962811136661b'
         - 'r-lib/actions@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05'
     '.github/workflows/build-presentation-r.yaml':
@@ -23,7 +23,7 @@ workflows:
         - 'r-lib/actions@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05'
     '.github/workflows/check-docs.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888'
+        - 'crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba'
         - 'lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8'
     '.github/workflows/check-extra.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -36,7 +36,7 @@ workflows:
         - 'lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8'
     '.github/workflows/conventional-commits.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d'
+        - 'astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e'
     '.github/workflows/e2e.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
@@ -60,33 +60,33 @@ workflows:
         - 'r-lib/actions@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05'
     '.github/workflows/prek-web-app.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3'
+        - 'j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2'
         - 'voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76'
     '.github/workflows/prek.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3'
+        - 'j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2'
     '.github/workflows/python-benchmarks.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d'
-        - 'codspeedhq/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c'
+        - 'astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e'
+        - 'codspeedhq/action@ca909ca8b60401c041f627a1d9117aa90dce9524'
     '.github/workflows/python-docs.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346'
         - 'actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9'
-        - 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d'
+        - 'astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e'
     '.github/workflows/python-mutation-test.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
-        - 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d'
+        - 'astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e'
     '.github/workflows/python-qa.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d'
+        - 'astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e'
     '.github/workflows/python-test.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d'
+        - 'astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e'
     '.github/workflows/r-benchmarks.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'codspeedhq/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c'
+        - 'codspeedhq/action@ca909ca8b60401c041f627a1d9117aa90dce9524'
         - 'r-lib/actions@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05'
     '.github/workflows/security.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -161,9 +161,9 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
-    'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d':
-        ref: 'v10.4.0'
-        commit: 'sha1-1db35dd8eee11c5894872e0b383ae6c406cf738d'
+    'astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e':
+        ref: 'v10.4.1'
+        commit: 'sha1-2a39bcff78b189a5800d31cfcf0205c7a3e8381e'
         owner_id: 115962839
         repo_id: 846733598
     'codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5':
@@ -173,17 +173,17 @@ dependencies:
         repo_id: 200299178
         uses:
             - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
-    'codspeedhq/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c':
-        ref: 'v5.8.0'
-        commit: 'sha1-b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c'
+    'codspeedhq/action@ca909ca8b60401c041f627a1d9117aa90dce9524':
+        ref: 'v5.8.1'
+        commit: 'sha1-ca909ca8b60401c041f627a1d9117aa90dce9524'
         owner_id: 116658140
         repo_id: 561699778
         uses:
             - 'actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7'
             - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
-    'crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888':
-        ref: 'v1.52.2'
-        commit: 'sha1-276087d9a4f06398b3e04825487805e2d7375888'
+    'crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba':
+        ref: 'v1.53.0'
+        commit: 'sha1-530a344fe896d73d3051f14d9985d10463c95fba'
         owner_id: 36412122
         repo_id: 181782286
     'github/codeql-action@33d7b85da1a04171e211befe2c739303b9a4c066':
@@ -191,9 +191,9 @@ dependencies:
         commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
         owner_id: 9919
         repo_id: 259445878
-    'j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3':
-        ref: 'v3.1.1'
-        commit: 'sha1-7b101f8338a08d2bd6fdb3625e4e7692428763a3'
+    'j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2':
+        ref: 'v3.1.2'
+        commit: 'sha1-ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2'
         owner_id: 10510431
         repo_id: 1052387486
     'jamesives/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445':

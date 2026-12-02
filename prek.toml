@@ -1,4 +1,4 @@
-minimum_prek_version = "0.5.11"
+minimum_prek_version = "0.5.12"
 default_install_hook_types = ["pre-commit", "pre-push", "commit-msg"]
 default_stages = ["pre-commit"]
 
@@ -30,14 +30,14 @@ args = ["--pedantic"]
 
 [[repos]]
 repo = "https://github.com/rvben/rumdl-pre-commit"
-rev = "4fe331a7a15503e1530cf27656fb08db83cffa34" # frozen: v0.3.6
+rev = "bbae6c7d03f733058116f922c835a7fd500ce30a" # frozen: v0.3.10
 
 [[repos.hooks]]
 id = "rumdl-check"
 
 [[repos]]
 repo = "https://github.com/crate-ci/typos"
-rev = "276087d9a4f06398b3e04825487805e2d7375888" # frozen: v1.52.2
+rev = "530a344fe896d73d3051f14d9985d10463c95fba" # frozen: v1.53.0
 
 [[repos.hooks]]
 id = "typos"
