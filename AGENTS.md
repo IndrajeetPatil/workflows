@@ -52,7 +52,9 @@ owned by `IndrajeetPatil`.
   required checks are not success.
 - Codex reviews every pull request automatically and decides itself whether
   later pushes need another review, so never comment `@codex review`. Address
-  merited findings until Codex approves with no unresolved findings.
+  merited findings until Codex approves with no unresolved findings; if it
+  does not re-review a small follow-up push, an earlier Codex thumbs-up with
+  no findings still counts.
 - If Codex review usage is exhausted, leave the pull request open. Once usage
   refreshes, comment `@codex review` once; only this case needs the comment.
 - Never write `@codex` anywhere else in a pull request title, body, or comment,
@@ -182,9 +184,10 @@ repository:
 - If an automatic AI review (Codex, for the owner) runs on the PR, wait for
   its result instead of requesting one. Fix merited findings, reply to and
   resolve addressed threads, and continue until the review approves the
-  current head with no unresolved findings. Never write `@codex` anywhere in
-  a PR, even in backticks: it cancels the automatic review. Say "a Codex
-  review request" instead.
+  current head with no unresolved findings; if Codex chooses not to re-review
+  a small follow-up push, an earlier Codex thumbs-up with no findings still
+  counts. Never write `@codex` anywhere in a PR, even in backticks: it cancels
+  the automatic review. Say "a Codex review request" instead.
 
 - If Codex reports exhausted usage, leave the PR open and report it; no other
   reviewer or silence counts as approval. Once usage refreshes, comment
