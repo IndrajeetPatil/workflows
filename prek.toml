@@ -2,9 +2,9 @@ minimum_prek_version = "0.5.12"
 default_install_hook_types = ["pre-commit", "pre-push", "commit-msg"]
 default_stages = ["pre-commit"]
 
+# `prek update` records each hook's commit SHA with a `# frozen: vX.Y.Z` tag.
 [update]
 freeze = true
-cooldown_days = 0
 
 [[repos]]
 repo = "meta"
@@ -41,6 +41,7 @@ rev = "530a344fe896d73d3051f14d9985d10463c95fba" # frozen: v1.53.0
 
 [[repos.hooks]]
 id = "typos"
+args = ["--force-exclude"]
 
 [[repos]]
 repo = "https://github.com/compilerla/conventional-pre-commit"
@@ -74,13 +75,6 @@ language = "system"
 entry = "make actions-lock-verify"
 files = "^\\.github/workflows/"
 pass_filenames = false
-
-[[repos.hooks]]
-id = "forbid-submodules"
-name = "forbid submodules"
-language = "fail"
-entry = "submodules are not allowed in this repository:"
-types = ["directory"]
 
 [[repos]]
 repo = "builtin"
@@ -125,15 +119,21 @@ id = "check-illegal-windows-names"
 id = "mixed-line-ending"
 
 [[repos.hooks]]
+id = "fix-byte-order-marker"
+
+[[repos.hooks]]
 id = "check-added-large-files"
-args = ["--maxkb=1024"]
+args = ["--enforce-all"]
+exclude = "^docs/figures/.*\\.webp$"
 
 [[repos.hooks]]
 id = "detect-private-key"
 
 [[repos.hooks]]
-id = "fix-byte-order-marker"
+id = "check-vcs-permalinks"
+
+[[repos.hooks]]
+id = "forbid-new-submodules"
 
 [[repos.hooks]]
 id = "no-commit-to-branch"
-args = ["--branch=main"]
