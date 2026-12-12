@@ -8,10 +8,8 @@ description: >
 
 # Documentation illustrations
 
-Everything this skill needs is in this repository: the existing figures and
-prompt specifications in `docs/figures/`, and the workflow definitions in
-`.github/workflows/`. Do not look for references, prompts, or assets anywhere
-else.
+Use the existing figures and prompt specifications in `docs/figures/`, along
+with `.github/workflows/` and `docs/`, as the authoritative references.
 
 ## Inputs
 
@@ -56,11 +54,9 @@ else.
 
 ### Color consistency rule
 
-- **Technology outline icons must use deep teal (`#14584d`).** Do not render
-  step outline icons or technology symbols in dark ink or charcoal. The deep
-  teal accent must apply uniformly to all step outline icons as well as the
-  connecting orthogonal arrows, providing consistent visual rhythm across all
-  documentation diagrams.
+- Render all step outline icons, technology symbols, and connecting orthogonal
+  arrows in deep teal (`#14584d`), rather than dark ink or charcoal, so every
+  diagram keeps a consistent visual rhythm.
 
 - Primary text and step titles remain near-black ink (`#201d18`), and sub-notes
   remain muted ink (`#5d574c`).
@@ -92,7 +88,7 @@ The standard format for workflow family quality checks (see
 - Left column of each tier: Fraunces-like serif heading and a one-line muted
   sans summary.
 
-- Right column of each tier: an unboxed step-by-step flow of three steps
+- Right column of each tier: an unboxed horizontal flow of three steps
   connected by thin orthogonal teal arrows (`#14584d`). Each step features a
   deep teal outline icon, a step label in ink (`#201d18`), and a concise note
   in muted ink (`#5d574c`) underneath.
@@ -119,6 +115,8 @@ Used for system security architecture and credential isolation (see
 
 ## Prompt template
 
+Starting structure for the three-band quality-checks archetype:
+
 ```text
 Use case: infographic-diagram. Asset type: documentation diagram for
 reusable GitHub Actions workflows. Landscape 3:2, flat canvas warm paper
@@ -130,17 +128,13 @@ Hanken-like sans labels, generous whitespace, flat outline icons in deep teal
 cards, boxed panels, emoji, decorative footers, ordinal numbering, or
 invented statistics.
 
-IMPORTANT COLOR REQUIREMENT: Each step on the right MUST feature a clean
-outline icon rendered in deep teal (#14584d) alongside the thin orthogonal teal
-arrows (#14584d), so that all technology and check step icons prominently
-showcase the deep teal color.
-
 Title exactly: '[title]'
 
 Layout: Three horizontal bands separated by fine horizontal hairlines
 (#e3ded2), each band having its heading and a one-line muted summary on the
-left, and its unboxed step-by-step flow on the right connected by thin
-orthogonal teal arrows (#14584d).
+left, and its unboxed horizontal flow on the right connected by thin
+orthogonal teal arrows (#14584d), with a deep teal (#14584d) outline icon
+above each step.
 
 Band 1 (top):
 - Left heading: '[heading]'
