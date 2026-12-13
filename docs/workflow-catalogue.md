@@ -222,9 +222,10 @@ when tests fail, so callers can inspect the failure details.
 and uploads `.lighthouseci/` as a 14-day artifact, failing if the directory
 contains no files.
 
-Both web workflows cancel an older run for the same workflow and ref when a
-newer run starts. Their caller should provide `.node-version`, a frozen lock
-file, and the corresponding project scripts and Playwright configuration.
+`e2e.yaml`, `frontend-qa.yaml`, and `lighthouse.yaml` cancel an older run for the
+same workflow and ref when a newer run starts. Their caller should provide
+`.node-version`, a frozen lock file, and the corresponding project scripts (plus
+Playwright configuration for `e2e.yaml` and `frontend-qa.yaml`).
 
 Web applications whose hooks execute project code or require locked
 dependencies should use `prek-web-app.yml`. It installs Vite+ and the frozen
