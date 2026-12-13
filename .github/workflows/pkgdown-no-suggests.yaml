@@ -1,0 +1,162 @@
+# Workflow derived from https://github.com/r-lib/actions/tree/v2/examples
+# Need help debugging build failures? Start at https://github.com/r-lib/actions#where-to-find-help
+#
+# Validates that the pkgdown site builds using only hard package dependencies
+# (no Suggests) and documentation tooling. Runs on pull requests only and never
+# deploys, so callers need only contents: read.
+on:
+  workflow_call:
+
+name: pkgdown-no-suggests
+
+permissions:
+  contents: read
+
+jobs:
+  pkgdown-no-suggests:
+    name: Build pkgdown site (no Suggests)
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: pkgdown-no-suggests-${{ github.head_ref || github.run_id }}
+      cancel-in-progress: true
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+
+    steps:
+      - name: Restrict to IndrajeetPatil repositories
+        if: github.repository_owner != 'IndrajeetPatil'
+        run: |
+          echo "::error::This workflow is private and only available to repositories under IndrajeetPatil."
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          pandoc-version: "latest"
+
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+
+      - name: Install dependencies (no-suggests mode)
+        uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          # Save the package cache right after installation, even if later steps fail.
+          cache: always
+          dependencies: '"hard"'
+          # Isolate hard-only caches and invalidate them when DESCRIPTION changes.
+          cache-version: hard-deps-1-${{ hashFiles('DESCRIPTION') }}
+          extra-packages: |
+            any::knitr
+            any::rmarkdown
+            r-lib/pkgdown
+            local::.
+          needs: website
+
+      - name: Build site
+        run: |
+          options(crayon.enabled = TRUE)
+          pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
+        shell: Rscript {0}
+
+      - name: Add and verify canonical URLs
+        run: |
+          config_candidates <- c(
+            Sys.getenv("PKGDOWN_CONFIG", unset = ""),
+            "_pkgdown.yml",
+            "_pkgdown.yaml",
+            "pkgdown/_pkgdown.yml",
+            "pkgdown/_pkgdown.yaml"
+          )
+          config_candidates <- config_candidates[
+            nzchar(config_candidates) & file.exists(config_candidates)
+          ]
+          if (length(config_candidates) == 0) {
+            stop("Cannot add canonical URLs: no pkgdown configuration file found.")
+          }
+
+          site_url <- yaml::read_yaml(config_candidates[[1]])$url
+          if (is.null(site_url) || !grepl("^https://", site_url)) {
+            stop("Cannot add canonical URLs: pkgdown 'url' must be an absolute HTTPS URL.")
+          }
+          site_url <- sub("/+$", "", site_url)
+
+          html_files <- list.files(
+            "docs",
+            pattern = "\\.html$",
+            recursive = TRUE,
+            full.names = TRUE
+          )
+          if (length(html_files) == 0) {
+            stop("Cannot add canonical URLs: pkgdown generated no HTML files.")
+          }
+          indexable_html_files <- html_files[basename(html_files) != "404.html"]
+
+          canonical_pattern <- "<link[^>]+rel\\s*=\\s*[\"']canonical[\"'][^>]*>"
+          added <- 0L
+          for (html_file in indexable_html_files) {
+            html <- readLines(html_file, warn = FALSE, encoding = "UTF-8")
+            document <- paste(html, collapse = "\n")
+            if (grepl(canonical_pattern, document, ignore.case = TRUE, perl = TRUE)) {
+              next
+            }
+
+            relative_path <- sub("^docs/", "", html_file)
+            canonical_url <- paste0(
+              site_url,
+              "/",
+              utils::URLencode(relative_path, reserved = FALSE)
+            )
+            canonical_tag <- sprintf(
+              "<link rel=\"canonical\" href=\"%s\">",
+              canonical_url
+            )
+
+            insertion_line <- grep("<title(?:\\s|>)", html, ignore.case = TRUE, perl = TRUE)[1]
+            if (is.na(insertion_line)) {
+              insertion_line <- grep("<head(?:\\s|>)", html, ignore.case = TRUE, perl = TRUE)[1]
+            }
+            if (is.na(insertion_line)) {
+              stop("Cannot add a canonical URL to ", html_file, ": no <head> element found.")
+            }
+
+            html <- append(html, canonical_tag, after = insertion_line)
+            writeLines(html, html_file, useBytes = TRUE)
+            added <- added + 1L
+          }
+
+          invalid <- vapply(indexable_html_files, function(html_file) {
+            document <- paste(
+              readLines(html_file, warn = FALSE, encoding = "UTF-8"),
+              collapse = "\n"
+            )
+            matches <- gregexpr(
+              canonical_pattern,
+              document,
+              ignore.case = TRUE,
+              perl = TRUE
+            )[[1]]
+            canonical_count <- if (matches[[1]] == -1L) 0L else length(matches)
+            canonical_count != 1L
+          }, logical(1))
+          if (any(invalid)) {
+            stop(
+              "Expected exactly one canonical URL in every indexable HTML file; invalid files: ",
+              paste(indexable_html_files[invalid], collapse = ", ")
+            )
+          }
+
+          message(
+            "Verified exactly one canonical URL in ",
+            length(indexable_html_files),
+            " indexable HTML files (added ",
+            added,
+            "); skipped ",
+            length(html_files) - length(indexable_html_files),
+            " 404 utility page(s)."
+          )
+        shell: Rscript {0}

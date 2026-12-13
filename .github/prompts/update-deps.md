@@ -10,7 +10,8 @@ and action references are declared in `.github/workflows/`; direct and
 transitive action commits are recorded in `.github/workflows/actions.lock`.
 This repository's own prek hooks are pinned in `prek.toml`.
 Callers pin reusable workflows to full commit SHAs of tagged GitHub releases,
-so every merge to `main` must produce a new release for callers to adopt. Follow
+so every non-documentation merge to `main` must produce a new release for
+callers to adopt. Follow
 `AGENTS.md` throughout, especially its security requirements, its release rules,
 and its rule to search the `IndrajeetPatil` account for callers before changing
 a workflow interface or permissions.
@@ -139,9 +140,10 @@ release before starting. Open the PR with the `gh` CLI rather than the GitHub
 MCP server, and list version bumps, key refactorings, and any caller impact in
 the PR description.
 
-After the PR is squash-merged to `main` (per `AGENTS.md`), choose an appropriate
-SemVer version (`vX.Y.Z` — typically a patch bump for routine dependency
-refreshes, or minor/major if workflow behaviour or interfaces changed), create a
-GitHub release targeting the exact merge commit SHA on `origin/main` with
-release notes covering the updates and any unreleased commits since the previous
-release, and confirm publication with `gh release view vX.Y.Z`.
+After the PR is squash-merged to `main` (per `AGENTS.md`), if the changes are
+not documentation-only, choose an appropriate SemVer version (`vX.Y.Z` —
+typically a patch bump for routine dependency refreshes, or minor/major if
+workflow behaviour or interfaces changed), create a GitHub release targeting the
+exact merge commit SHA on `origin/main` with release notes covering the updates
+and any unreleased commits since the previous release, and confirm publication
+with `gh release view vX.Y.Z`.

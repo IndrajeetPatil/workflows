@@ -27,12 +27,14 @@ the next run, instead of reinstalling every dependency until a job passes.
 
 ![Two separate dependency caches based on DESCRIPTION: the normal check can restore Imports, Suggests, and tools, while the hard-only check restores Imports and checking tools without Suggests.](figures/cache-isolation.webp)
 
-Setting `no-suggests: true` makes `pkgdown.yaml` validate that a package website
+`pkgdown-no-suggests.yaml` validates on pull requests that a package website
 can be built with hard package dependencies plus the documentation tooling,
-without installing the package's `Suggests`. Likewise, `hard: true` makes
-`R-CMD-check.yaml` run R CMD check with only hard dependencies and checking
-tools. Each job uses its own dedicated cache namespace that includes a hash of
-the caller's `DESCRIPTION`. This matters
+without installing the package's `Suggests`. Keeping it separate from
+`pkgdown.yaml` lets callers run that check with `contents: read` instead of
+granting `contents: write` for a deployment job that never runs. Likewise,
+`hard: true` makes `R-CMD-check.yaml` run R CMD check with only hard
+dependencies and checking tools. Each job uses its own dedicated cache
+namespace that includes a hash of the caller's `DESCRIPTION`. This matters
 because `setup-r-dependencies` fallback cache keys do not include the generated
 lockfile hash: sharing the normal pkgdown namespace, or reusing a hard-only
 namespace after declared dependencies change, could restore packages that are

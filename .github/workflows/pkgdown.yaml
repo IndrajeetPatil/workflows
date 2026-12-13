@@ -2,11 +2,6 @@
 # Need help debugging build failures? Start at https://github.com/r-lib/actions#where-to-find-help
 on:
   workflow_call:
-    inputs:
-      no-suggests:
-        type: boolean
-        default: false
-        description: 'Build with hard dependencies only (no Suggests); skips deployment'
 
 name: pkgdown
 
@@ -16,7 +11,6 @@ permissions:
 jobs:
   pkgdown:
     name: Build pkgdown site
-    if: ${{ !inputs.no-suggests || github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     # Only restrict concurrency for non-PR jobs
@@ -43,24 +37,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
 
-      - name: Install dependencies (no-suggests mode)
-        if: inputs.no-suggests
-        uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
-        with:
-          # Save the package cache right after installation, even if later steps fail.
-          cache: always
-          dependencies: '"hard"'
-          # Isolate hard-only caches and invalidate them when DESCRIPTION changes.
-          cache-version: hard-deps-1-${{ hashFiles('DESCRIPTION') }}
-          extra-packages: |
-            any::knitr
-            any::rmarkdown
-            r-lib/pkgdown
-            local::.
-          needs: website
-
-      - name: Install dependencies (full mode)
-        if: ${{ !inputs.no-suggests }}
+      - name: Install dependencies
         uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
           # Save the package cache right after installation, even if later steps fail.
@@ -175,7 +152,7 @@ jobs:
         shell: Rscript {0}
 
       - name: Upload pkgdown site
-        if: ${{ !inputs.no-suggests && github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pkgdown-site
@@ -185,7 +162,7 @@ jobs:
 
   deploy:
     name: Deploy pkgdown site
-    if: ${{ !inputs.no-suggests && github.event_name != 'pull_request' }}
+    if: ${{ github.event_name != 'pull_request' }}
     needs: pkgdown
     runs-on: ubuntu-latest
     timeout-minutes: 15
