@@ -201,7 +201,7 @@ of the caller's hook configuration instead of using `SKIP`.
 |----------|-------------|--------|
 | [`e2e.yaml`](../.github/workflows/e2e.yaml) | Run Playwright end-to-end tests with Vite+ and upload the report | — |
 | [`frontend-qa.yaml`](../.github/workflows/frontend-qa.yaml) | Run frontend quality checks with Vite+ (lint, types, CSS quality, tests, fallow, and build) | — |
-| [`lighthouse.yaml`](../.github/workflows/lighthouse.yaml) | Run Lighthouse CI audits with Vite+ and upload reports | `command`, `reports-path` |
+| [`lighthouse.yaml`](../.github/workflows/lighthouse.yaml) | Run Lighthouse CI audits with Vite+ and upload reports | — |
 | [`prek-web-app.yml`](../.github/workflows/prek-web-app.yml) | Run prek hooks after installing Vite+ and locked dependencies, without passing hooks a GitHub token | — |
 
 `frontend-qa.yaml` installs the Node version from `.node-version` and frozen
@@ -218,11 +218,9 @@ Vite+ lockfile dependencies and Playwright browsers, then runs
 `vp exec playwright test`. It uploads the Playwright report for 14 days, even
 when tests fail, so callers can inspect the failure details.
 
-`lighthouse.yaml` installs the same Vite+ toolchain and executes a caller
-command, defaulting to `vp run lighthouse`. The `command` input can select a
-project-specific audit command; `reports-path` selects the report directory
-and defaults to `.lighthouseci/`. The workflow uploads that directory as a
-14-day artifact and fails if the directory contains no files.
+`lighthouse.yaml` installs the same Vite+ toolchain, runs `vp run lighthouse`,
+and uploads `.lighthouseci/` as a 14-day artifact, failing if the directory
+contains no files.
 
 Both web workflows cancel an older run for the same workflow and ref when a
 newer run starts. Their caller should provide `.node-version`, a frozen lock
