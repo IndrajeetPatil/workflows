@@ -1,16 +1,11 @@
 name: Conventional Commits
 
 # Validates every commit on a pull request and its title (the default squash
-# subject) against Conventional Commits. Keep this separate from heavier QA:
-# callers also trigger it on `edited`, so a title change re-runs only this
-# cheap check.
+# subject) against Conventional Commits using the caller's prek configuration.
+# Keep this separate from heavier QA: callers also trigger it on `edited`, so
+# a title change re-runs only this cheap check.
 on:
   workflow_call:
-    inputs:
-      extra-types:
-        description: Space-separated commit types allowed in addition to the Conventional Commits defaults.
-        type: string
-        default: ""
 
 permissions:
   contents: read
@@ -38,37 +33,20 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install prek
+        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with:
-          enable-cache: false
+          # Newest prek in this action revision's SHA256 table, so every
+          # download stays checksum-verified and moves with the action pin.
+          prek-version: latest-known
+          install-only: true
 
       - name: Validate commit messages and title
         env:
-          EXTRA_TYPES: ${{ inputs.extra-types }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          # Passing any type replaces the linter's defaults (except feat and
-          # fix), so list the Conventional Commits defaults explicitly.
-          types=(build chore ci docs feat fix perf refactor revert style test)
-          read -ra extra_types <<< "$EXTRA_TYPES"
-          for type in "${extra_types[@]}"; do
-            if [[ ! "$type" =~ ^[a-z][a-z0-9-]*$ ]]; then
-              echo "::error::Invalid commit type: $type"
-              exit 1
-            fi
-            types+=("$type")
-          done
-          # --strict also rejects fixup! and merge commits.
-          flags=(--verbose --strict)
-
-          check() {
-            uvx --from conventional-pre-commit==4.5.0 conventional-pre-commit \
-              "${flags[@]}" "${types[@]}" "$1"
-          }
-
           message="$RUNNER_TEMP/message"
           status=0
           if [[ -n "$BASE_SHA" ]]; then
@@ -79,12 +57,12 @@ jobs:
           for commit in $commits; do
             echo "Checking commit $commit"
             git show --no-patch --format=%B "$commit" > "$message"
-            check "$message" || status=1
+            prek run conventional-pre-commit --stage commit-msg --commit-msg-filename "$message" || status=1
           done
 
           if [[ -n "$PR_TITLE" ]]; then
             echo "Checking pull request title"
             printf '%s\n' "$PR_TITLE" > "$message"
-            check "$message" || status=1
+            prek run conventional-pre-commit --stage commit-msg --commit-msg-filename "$message" || status=1
           fi
           exit "$status"
