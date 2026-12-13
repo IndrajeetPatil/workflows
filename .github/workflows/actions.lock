@@ -36,7 +36,7 @@ workflows:
         - 'lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8'
     '.github/workflows/conventional-commits.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951'
+        - 'j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2'
     '.github/workflows/e2e.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'

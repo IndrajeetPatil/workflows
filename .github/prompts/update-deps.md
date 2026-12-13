@@ -23,7 +23,7 @@ a workflow interface or permissions.
 | Transitive GitHub Actions | `.github/workflows/actions.lock` | The action version selected by each workflow |
 | Gitleaks | `GITLEAKS_VERSION` and `GITLEAKS_SHA256` in `security.yml` | The latest release archive from `gitleaks/gitleaks` |
 | zizmor | `version` in `security.yml` (`zizmor-action`) | The validation command in `AGENTS.md` and the `zizmor-pre-commit` rev in `prek.toml` |
-| conventional-pre-commit | `uvx --from conventional-pre-commit==…` in `conventional-commits.yaml` | The `conventional-pre-commit` rev in `prek.toml` and the release callers pin in their prek configuration |
+| conventional-pre-commit | Frozen `rev` commit SHA in `prek.toml` (`conventional-commits.yaml` reads each caller's `prek` configuration directly) | The latest release of `compilerla/conventional-pre-commit` |
 | prek | `minimum_prek_version` in `prek.toml`; `prek-version: latest-known` in `prek.yml` follows the `prek-action` pin | The latest `j178/prek` release |
 | prek hooks | Frozen `rev` commit SHAs in `prek.toml` | The latest release of each hook repository |
 | Quarto extensions (`quarto-revealjs-a11y`, `quarto-read-aloud`) | Archive URLs in `build-presentation-python.yaml` and `build-presentation-r.yaml` | Latest upstream release commits |
@@ -69,9 +69,8 @@ a workflow interface or permissions.
 
 5. **prek (`prek.toml`):** Run `prek update` to move every hook to its latest
    release (keeping `# frozen: vX.Y.Z` commit SHAs), raise
-   `minimum_prek_version` to the latest `prek` release, and keep `zizmor` and
-   `conventional-pre-commit` aligned with `security.yml` and
-   `conventional-commits.yaml`.
+   `minimum_prek_version` to the latest `prek` release, and keep `zizmor`
+   aligned with `security.yml`.
 
 6. **Quarto extensions (`mcanouil/quarto-revealjs-a11y`, `IndrajeetPatil/quarto-read-aloud`):**
    Pin new releases to the exact commit SHA in the GitHub archive zip URL
