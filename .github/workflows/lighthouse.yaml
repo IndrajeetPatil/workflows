@@ -2,15 +2,6 @@ name: lighthouse
 
 on:
   workflow_call:
-    inputs:
-      command:
-        description: "Command to execute Lighthouse CI audits."
-        type: string
-        default: "vp run lighthouse"
-      reports-path:
-        description: "Path to the Lighthouse CI reports directory to upload as an artifact."
-        type: string
-        default: ".lighthouseci/"
 
 permissions:
   contents: read
@@ -48,16 +39,14 @@ jobs:
             args: [--frozen-lockfile, --, --loglevel=warn]
 
       - name: Lighthouse
-        env:
-          AUDIT_COMMAND: ${{ inputs.command }}
-        run: $AUDIT_COMMAND
+        run: vp run lighthouse
 
       - name: Upload Lighthouse reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lighthouse-reports
-          path: ${{ inputs.reports-path }}
+          path: .lighthouseci/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14

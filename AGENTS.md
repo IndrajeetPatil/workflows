@@ -140,13 +140,15 @@ example, `docs(...)` commits touching only `README.md`, `AGENTS.md`, `docs/`,
 or prompts and skills):
 
 - **Patch (`vX.Y.Z+1`):** dependency and hook updates (`chore(deps):`), bug
-  fixes, and internal hygiene changes.
+  fixes, and internal hygiene changes (including removing unused inputs or
+  secrets that no caller passes).
 
 - **Minor (`vX.Y+1.0`):** new reusable workflows, or backwards-compatible new
   inputs, checks, or capabilities.
 
-- **Major (`vX+1.0.0`):** breaking interface changes, removed inputs or
-  workflows, or new required caller permissions.
+- **Major (`vX+1.0.0`):** breaking interface changes, removed inputs or secrets
+  that at least one caller passes, removed workflows, or new required caller
+  permissions.
 
 After merging any non-documentation pull request into `main` (or whenever
 `main` has non-documentation commits ahead of the latest release), verify the
