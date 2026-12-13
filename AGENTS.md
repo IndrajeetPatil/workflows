@@ -7,9 +7,11 @@ owned by `IndrajeetPatil`.
 
 - Callers pin every reusable workflow call to the full commit SHA of a tagged
   GitHub release (`#<space>vX.Y.Z`), with no `@main` or other unpinned
-  exceptions. Every merge to `main` must be followed by a new GitHub release so
-  callers can adopt updates deliberately. A ruleset requires a pull request with
-  passing Gitleaks, zizmor, and prek checks.
+  exceptions. Every merge to `main` that changes workflows (or other
+  non-documentation files) must be followed by a new GitHub release so callers
+  can adopt updates deliberately; do not create a new release when all commits
+  on `main` ahead of the latest release are documentation-only. A ruleset
+  requires a pull request with passing Gitleaks, zizmor, and prek checks.
 
 - Keep reusable workflow files limited to `workflow_call`. The repository-local
   `security.yml` and `prek.yml` workflows are the only intentional exceptions
@@ -108,7 +110,7 @@ custom checksum infrastructure for these extensions.
 
 ## Dependency cache isolation
 
-- Preserve `dependencies: '"hard"'` for the `pkgdown.yaml` no-Suggests mode
+- Preserve `dependencies: '"hard"'` for `pkgdown-no-suggests.yaml`
   and the `R-CMD-check.yaml` hard mode.
 
 - Keep their dependency caches enabled under namespaces distinct from each
@@ -130,11 +132,15 @@ custom checksum infrastructure for these extensions.
 
 ## Releases
 
-Every new commit on `main` must lead to a new GitHub release with an appropriate
-SemVer tag (`vX.Y.Z`) chosen by the agent:
+Every new commit on `main` that changes workflows (or other non-documentation
+files) must lead to a new GitHub release with an appropriate SemVer tag
+(`vX.Y.Z`) chosen by the agent. Do **not** create a new release when all
+commits on `main` ahead of the latest release are documentation-only (for
+example, `docs(...)` commits touching only `README.md`, `AGENTS.md`, `docs/`,
+or prompts and skills):
 
 - **Patch (`vX.Y.Z+1`):** dependency and hook updates (`chore(deps):`), bug
-  fixes, and documentation or internal hygiene changes.
+  fixes, and internal hygiene changes.
 
 - **Minor (`vX.Y+1.0`):** new reusable workflows, or backwards-compatible new
   inputs, checks, or capabilities.
@@ -142,10 +148,10 @@ SemVer tag (`vX.Y.Z`) chosen by the agent:
 - **Major (`vX+1.0.0`):** breaking interface changes, removed inputs or
   workflows, or new required caller permissions.
 
-After merging any pull request into `main` (or whenever `main` has commits
-ahead of the latest release), verify the merge commit on `origin/main` and
-create the release on that exact commit with concise notes summarizing all
-changes since the previous release:
+After merging any non-documentation pull request into `main` (or whenever
+`main` has non-documentation commits ahead of the latest release), verify the
+merge commit on `origin/main` and create the release on that exact commit with
+concise notes summarizing all changes since the previous release:
 
 ```bash
 gh release create vX.Y.Z --target <merge-commit-sha> \
@@ -216,7 +222,8 @@ incident. Never weaken a quality gate instead.
 - Once CI is green and the review gate is met, squash-merge. Recheck the
   head, threads, and checks immediately before merging, and never bypass
   branch protections. After the merge lands on `main`, create the GitHub
-  release for the merge commit per [Releases](#releases).
+  release for the merge commit per [Releases](#releases) when the changes are
+  not documentation-only.
 
 - Update a PR branch from `main` only to resolve conflicts or pick up a change
   the PR depends on, never just to bring it up to date.

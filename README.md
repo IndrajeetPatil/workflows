@@ -10,8 +10,8 @@
 Reusable workflows for package checks, documentation, web applications, and
 presentations.
 Callers pin every reusable workflow to the full commit SHA of a tagged GitHub
-release; every merge to `main` produces a new release after passing this
-repository's security and prek checks.
+release; every non-documentation merge to `main` produces a new release after
+passing this repository's security and prek checks.
 
 ![Five workflow families in equal panels: Python package checks, R package checks, Quarto presentations, generic link and commit checks, and web application testing and audits.](docs/figures/workflow-families.webp)
 
@@ -44,14 +44,21 @@ the security model used by these workflows and their callers.
 
 ## Detailed guides
 
-- [Workflow catalogue](docs/workflow-catalogue.md): every reusable workflow and
-  its inputs.
-
-- [R package workflows](docs/r-packages.md): dependency caches, hard-dependency
-  checks, and the CRAN release boundary.
-
 - [Security practices](docs/security.md): workflow controls, caller
   responsibilities, and security boundaries.
+
+- [Using reusable workflows](docs/using-workflows.md): call pattern,
+  SHA-pinned releases, selected-action policies, and secret handling.
+
+- [Workflow catalogue](docs/workflow-catalogue.md): every reusable workflow and
+  its inputs across [Python packages](docs/workflow-catalogue.md#python-packages),
+  [presentations](docs/workflow-catalogue.md#presentations),
+  [generic checks](docs/workflow-catalogue.md#generic),
+  [web applications](docs/workflow-catalogue.md#web-applications), and
+  [R packages](docs/workflow-catalogue.md#r-packages).
+
+- [R package workflows](docs/r-packages.md): dependency caches, hard-dependency
+  checks, benchmarks, and the CRAN release boundary.
 
 ## License
 

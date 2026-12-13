@@ -45,8 +45,9 @@ It follows [GitHub's secure-use reference](https://docs.github.com/en/actions/re
 - The owner's repositories pin these first-party reusable workflows to the
   full commit SHA of a tagged GitHub release, with the release tag in an inline
   comment (`# vX.Y.Z`), matching the SHA-pinning policy for all external
-  actions. Every merge to `main` produces a new release so callers can review
-  and adopt updates deliberately without leaving moving branch references.
+  actions. Every non-documentation merge to `main` produces a new release so
+  callers can review and adopt updates deliberately without leaving moving
+  branch references.
 - Quarto extensions used by the presentation workflows are pinned to exact
   commit SHAs of their latest releases via GitHub archive URLs
   (`quarto add https://github.com/<owner>/<repo>/archive/<commit-sha>.zip --no-prompt`),
