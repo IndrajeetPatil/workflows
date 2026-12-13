@@ -42,13 +42,11 @@ It follows [GitHub's secure-use reference](https://docs.github.com/en/actions/re
   updating the official lockfile generator.
 - Use `make actions-lock` to regenerate the lockfile while preserving full-SHA
   workflow refs, and `make actions-lock-verify` to check the result.
-- The owner's repositories call these first-party reusable workflows using
-  `@main`. This intentionally delivers reviewed fixes to callers without
-  waiting for each caller to update a SHA. The default branch is protected by
-  an active ruleset that requires a pull request and passing Gitleaks and
-  zizmor checks. This moving reference gives up immutable version selection;
-  a caller that ever needs a fixed workflow revision would have to use a
-  reviewed commit reference and update it deliberately.
+- The owner's repositories pin these first-party reusable workflows to the
+  full commit SHA of a tagged GitHub release, with the release tag in an inline
+  comment (`# vX.Y.Z`), matching the SHA-pinning policy for all external
+  actions. Every merge to `main` produces a new release so callers can review
+  and adopt updates deliberately without leaving moving branch references.
 - Quarto extensions used by the presentation workflows are pinned to exact
   commit SHAs of their latest releases via GitHub archive URLs
   (`quarto add https://github.com/<owner>/<repo>/archive/<commit-sha>.zip --no-prompt`),
@@ -128,17 +126,10 @@ conditions hold. If a condition stops holding, revisit the matching risks.
 The figure summarizes the accepted risks and the conditions that make them
 reasonable for this contribution model:
 
-![Accepted risks and their rationale: moving @main references are protected by owner-only, pull-request-gated updates; the owner guard is sufficient while there is one contributor identity; caller commands use trusted configuration and a read-only token; OIDC access is short-lived and grants no repository writes; and the SEO workflow needs its persisted credential to update gh-pages after validating its input.](figures/accepted-risks.webp)
+![Accepted risks and their rationale: the owner guard is sufficient while there is one contributor identity; caller commands use trusted configuration and a read-only token; OIDC access is short-lived and grants no repository writes; and the SEO workflow needs its persisted credential to update gh-pages after validating its input.](figures/accepted-risks.webp)
 
 ### Risks accepted under those conditions
 
-- **Moving `@main` references.** Callers receive changes on merge instead of
-  selecting a pinned commit. Accepted because only the owner can change
-  `main`, and a ruleset requires a pull request with passing Gitleaks and
-  zizmor checks. Residual risk: a malicious change that the owner merges, or
-  that arrives through a compromised owner account, reaches every caller at
-  once. Code scanner alerts about these references are dismissed as "won't fix"
-  with this reasoning.
 - **An owner guard that checks only the repository owner.** It does not verify
   who authored a pull request or triggered a run. Accepted because the owner is
   the only contributor, so there is no second identity to tell apart. The guard
@@ -163,7 +154,7 @@ reasonable for this contribution model:
 - Loss of the sole-contributor condition, such as adding a collaborator,
   accepting an outside pull request, or calling these workflows from a
   repository owned by another account. Each requires reassessing the risks
-  above, starting with replacing `@main` with a reviewed commit reference.
+  above.
 
 For setup examples and the caller's permission and Actions-policy requirements,
 see [Using reusable workflows](using-workflows.md). GitHub's reference covers

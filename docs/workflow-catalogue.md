@@ -165,7 +165,7 @@ concurrency:
 
 jobs:
   conventional-commits:
-    uses: IndrajeetPatil/workflows/.github/workflows/conventional-commits.yaml@main
+    uses: IndrajeetPatil/workflows/.github/workflows/conventional-commits.yaml@<commit-sha> # v1.0.0
 ```
 
 ### Documentation checks

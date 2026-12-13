@@ -49,7 +49,7 @@ on:
 
 jobs:
   format:
-    uses: IndrajeetPatil/workflows/.github/workflows/check-formatting.yaml@main
+    uses: IndrajeetPatil/workflows/.github/workflows/check-formatting.yaml@<commit-sha> # v1.0.0
 ```
 
 For workflows with inputs:
@@ -57,21 +57,25 @@ For workflows with inputs:
 ```yaml
 jobs:
   R-CMD-check:
-    uses: IndrajeetPatil/workflows/.github/workflows/R-CMD-check.yaml@main
+    uses: IndrajeetPatil/workflows/.github/workflows/R-CMD-check.yaml@<commit-sha> # v1.0.0
     with:
       hard: true
 ```
 
-Reference these workflows by `@main`. They are maintained alongside their
-callers, so a branch reference delivers fixes to every caller at once instead
-of leaving SHA pins to go stale. They are first-party, and only the owner can
-contribute to any of the owner's repositories, so there is no external
-contributor who could change them. The safeguard is on this side: `main`
-accepts changes only through pull requests that pass the Gitleaks and zizmor
-checks. Code scanners such as CodeQL (`actions/unpinned-tag`) still flag the
-branch reference; dismiss those alerts as "won't fix" with this reason.
-Callers that run zizmor should allow this with a narrow policy and keep every
-third-party action SHA-pinned:
+Pin every reusable workflow call to the full commit SHA of its latest tagged
+GitHub release, with the release tag in an inline comment (`# vX.Y.Z`). Never
+use `@main` or another mutable branch or tag reference; every action and
+workflow reference must be SHA-pinned with no exceptions.
+
+Resolve the latest release commit SHA via the GitHub CLI:
+
+```bash
+tag=$(gh release view --repo IndrajeetPatil/workflows --json tagName --jq .tagName)
+gh api "repos/IndrajeetPatil/workflows/commits/${tag}" --jq .sha
+```
+
+Callers that run zizmor should enforce full-SHA pinning across every action and
+reusable workflow:
 
 ```yaml
 # .github/zizmor.yml
@@ -79,7 +83,6 @@ rules:
   unpinned-uses:
     config:
       policies:
-        "IndrajeetPatil/*": ref-pin
         "*": hash-pin
 ```
 

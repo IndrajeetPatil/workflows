@@ -82,7 +82,7 @@ permissions:
 
 jobs:
   benchmarks:
-    uses: IndrajeetPatil/workflows/.github/workflows/r-benchmarks.yaml@main
+    uses: IndrajeetPatil/workflows/.github/workflows/r-benchmarks.yaml@<commit-sha> # v1.0.0
 ```
 
 ### Coverage policy
@@ -103,5 +103,6 @@ jobs:
 - Repeat the same source and environment when investigating stability. Matching
   rounded report values alone do not establish sub-percent variance.
 
-Use feature-branch workflow references to validate coordinated workflow and
-caller PRs; normal callers use `@main` after the shared workflow is merged.
+Use feature-branch commit SHAs to validate coordinated workflow and caller PRs;
+once the shared workflow PR merges and a new release is tagged, update callers
+to that release's commit SHA.
