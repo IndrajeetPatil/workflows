@@ -9,8 +9,9 @@
 
 Reusable workflows for package checks, documentation, web applications, and
 presentations.
-Callers reference `@main`; changes here reach them after a pull request
-passes this repository's security and prek checks.
+Callers pin every reusable workflow to the full commit SHA of a tagged GitHub
+release; every merge to `main` produces a new release after passing this
+repository's security and prek checks.
 
 ![Five workflow families in equal panels: Python package checks, R package checks, Quarto presentations, generic link and commit checks, and web application testing and audits.](docs/figures/workflow-families.webp)
 
@@ -33,7 +34,7 @@ on:
 
 jobs:
   format:
-    uses: IndrajeetPatil/workflows/.github/workflows/check-formatting.yaml@main
+    uses: IndrajeetPatil/workflows/.github/workflows/check-formatting.yaml@<commit-sha> # v1.0.0
 ```
 
 Grant the caller only the token permissions its selected workflow needs. See

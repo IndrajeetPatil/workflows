@@ -1,0 +1,3 @@
+# Allow long SHA-pinned workflow examples in fenced code blocks.
+[MD013]
+code-blocks = false

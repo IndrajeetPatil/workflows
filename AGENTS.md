@@ -5,15 +5,11 @@ owned by `IndrajeetPatil`.
 
 ## Scope
 
-- Callers reference `@main`, so every change reaches them on merge. A ruleset
-  requires a pull request with passing Gitleaks, zizmor, and prek checks.
-
-- `@main` caller references are deliberate, not a pinning gap. These workflows
-  are first-party, and the owner is the only person who can contribute to any
-  of the owner's repositories, so there is no external-contributor risk. Code
-  scanners in callers (CodeQL `actions/unpinned-tag`, zizmor `unpinned-uses`)
-  flag them by design: do not report them or propose SHA pins, and dismiss such
-  alerts as "won't fix" with this reason.
+- Callers pin every reusable workflow call to the full commit SHA of a tagged
+  GitHub release (`#<space>vX.Y.Z`), with no `@main` or other unpinned
+  exceptions. Every merge to `main` must be followed by a new GitHub release so
+  callers can adopt updates deliberately. A ruleset requires a pull request with
+  passing Gitleaks, zizmor, and prek checks.
 
 - Keep reusable workflow files limited to `workflow_call`. The repository-local
   `security.yml` and `prek.yml` workflows are the only intentional exceptions
@@ -132,6 +128,30 @@ custom checksum infrastructure for these extensions.
   the whole job succeeds, so a failing check reinstalls every dependency on
   each rerun.
 
+## Releases
+
+Every new commit on `main` must lead to a new GitHub release with an appropriate
+SemVer tag (`vX.Y.Z`) chosen by the agent:
+
+- **Patch (`vX.Y.Z+1`):** dependency and hook updates (`chore(deps):`), bug
+  fixes, and documentation or internal hygiene changes.
+
+- **Minor (`vX.Y+1.0`):** new reusable workflows, or backwards-compatible new
+  inputs, checks, or capabilities.
+
+- **Major (`vX+1.0.0`):** breaking interface changes, removed inputs or
+  workflows, or new required caller permissions.
+
+After merging any pull request into `main` (or whenever `main` has commits
+ahead of the latest release), verify the merge commit on `origin/main` and
+create the release on that exact commit with concise notes summarizing all
+changes since the previous release:
+
+```bash
+gh release create vX.Y.Z --target <merge-commit-sha> \
+  --title "vX.Y.Z" --notes "<summary>"
+```
+
 ## Validation
 
 Install the Git hooks once with `prek install`. They run the hooks in
@@ -195,7 +215,8 @@ incident. Never weaken a quality gate instead.
 
 - Once CI is green and the review gate is met, squash-merge. Recheck the
   head, threads, and checks immediately before merging, and never bypass
-  branch protections.
+  branch protections. After the merge lands on `main`, create the GitHub
+  release for the merge commit per [Releases](#releases).
 
 - Update a PR branch from `main` only to resolve conflicts or pick up a change
   the PR depends on, never just to bring it up to date.

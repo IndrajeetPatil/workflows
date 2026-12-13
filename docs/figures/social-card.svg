@@ -23,7 +23,7 @@
   <text class="title ink" x="76" y="336">GitHub Actions</text>
   <text class="title ink" x="76" y="422">workflows</text>
   <text class="sub muted" x="80" y="480">Package checks, documentation, and</text>
-  <text class="sub muted" x="80" y="516">presentations, called from @main.</text>
+  <text class="sub muted" x="80" y="516">presentations, pinned to releases.</text>
 
   <!-- Left bottom: flow motif -->
   <g class="route" transform="translate(30 0)">
