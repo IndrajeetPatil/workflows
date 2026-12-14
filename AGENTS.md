@@ -28,10 +28,11 @@ owned by `IndrajeetPatil`.
 - Preserve the owner guard as the first step in every job.
 
 - Every non-template repository runs its hooks in CI by calling `prek.yml`,
-  or `prek-web-app.yml` when its hooks need the locked web-app dependencies.
-  Neither sets `SKIP`: a hook that should not run is left out of that
-  repository's hook config instead. Keep the two identical apart from the
-  Vite+ step and the web-app variant withholding `GH_TOKEN` from hooks that
+  or `prek-web-app.yml` when its hooks need the locked web-app dependencies,
+  from a caller workflow whose filename, job ID, and `name:` match the called
+  reusable workflow. Neither sets `SKIP`: a hook that should not run is left out
+  of that repository's hook config instead. Keep the two identical apart from
+  the Vite+ step and the web-app variant withholding `GH_TOKEN` from hooks that
   run project code.
 
 - Keep the `quarto call axe` accessibility check in both presentation

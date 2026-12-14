@@ -33,7 +33,7 @@ on:
     branches: [main]
 
 jobs:
-  format:
+  check-formatting:
     uses: IndrajeetPatil/workflows/.github/workflows/check-formatting.yaml@<commit-sha> # v1.0.0
 ```
 
