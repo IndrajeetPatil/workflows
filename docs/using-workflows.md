@@ -48,7 +48,7 @@ on:
     branches: [main, master]
 
 jobs:
-  format:
+  check-formatting:
     uses: IndrajeetPatil/workflows/.github/workflows/check-formatting.yaml@<commit-sha> # v1.0.0
 ```
 
@@ -61,6 +61,10 @@ jobs:
     with:
       hard: true
 ```
+
+Name each caller workflow file, job ID, and `name:` to match the reusable
+workflow it calls (except multi-caller variants such as
+`R-CMD-check-hard.yaml`).
 
 Pin every reusable workflow call to the full commit SHA of its latest tagged
 GitHub release, with the release tag in an inline comment (`# vX.Y.Z`). Never
