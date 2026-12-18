@@ -2,6 +2,12 @@ name: Package Checks
 
 on:
   workflow_call:
+    inputs:
+      test-group:
+        description: Dependency group to install instead of the default and dev groups
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -53,7 +59,15 @@ jobs:
         run: uv python install --color=always
 
       - name: Install dependencies
-        run: uv sync --all-extras --dev --locked --color=always
+        shell: bash
+        env:
+          TEST_GROUP: ${{ inputs.test-group }}
+        run: |
+          groups=(--dev)
+          if [[ -n "$TEST_GROUP" ]]; then
+            groups=(--no-default-groups "--group=$TEST_GROUP")
+          fi
+          uv sync --all-extras "${groups[@]}" --locked --color=always
 
       - name: Run Tests
-        run: uv run --locked pytest . --color=yes
+        run: uv run --no-sync pytest . --color=yes
