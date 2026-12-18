@@ -49,9 +49,6 @@ jobs:
         with:
           cache-suffix: ${{ matrix.python-version }}
 
-      - name: Set up Python
-        run: uv python install --color=always
-
       - name: Install dependencies
         run: uv sync --all-extras --no-default-groups --group test --locked --color=always
 
