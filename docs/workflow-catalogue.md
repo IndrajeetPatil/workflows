@@ -12,7 +12,7 @@ permissions.
 | [`python-docs.yaml`](../.github/workflows/python-docs.yaml) | Build and deploy Python package documentation to GitHub Pages | — |
 | [`python-mutation-test.yaml`](../.github/workflows/python-mutation-test.yaml) | Run `make mutation-test` with mutmut and upload the `mutants/` report even when mutation testing fails | — |
 | [`python-qa.yaml`](../.github/workflows/python-qa.yaml) | Code quality checks, including build and test coverage | — |
-| [`python-test.yaml`](../.github/workflows/python-test.yaml) | Run tests across multiple OS and Python versions | Optional `test-group` replaces the default and dev groups. All extras remain enabled. |
+| [`python-test.yaml`](../.github/workflows/python-test.yaml) | Run tests across OS and Python versions with all extras and the required uv `test` dependency group | — |
 
 ![Python package quality checks: three bands covering environment and static checks, cross-platform tests with coverage and mutation analysis, and CPU benchmarks with documentation deployment.](figures/python-package-quality-checks.webp)
 
