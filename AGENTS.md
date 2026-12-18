@@ -100,6 +100,10 @@ custom checksum infrastructure for these extensions.
   release when no requirement is declared. Keep the action itself pinned to a
   full commit SHA with its release version in the inline comment.
 
+- Require a dedicated uv `test` dependency group in every Python package
+  calling `python-test.yaml`. Keep the group name fixed and exclude default
+  groups so the test matrix never installs unrelated development tools.
+
 - Test every supported Python version on Ubuntu. Only the latest stable Python
   release also runs on macOS and Windows; older releases and prereleases run on
   Ubuntu only.
