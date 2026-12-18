@@ -34,9 +34,6 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Install Python with uv
-        run: uv python install "$UV_PYTHON"
-
       - name: Install locked dependencies
         run: uv sync --locked --dev
 
