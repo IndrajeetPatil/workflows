@@ -43,9 +43,9 @@ this:
 ```yaml
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
-    branches: [main, master]
+    branches: [main]
 
 jobs:
   check-formatting:
