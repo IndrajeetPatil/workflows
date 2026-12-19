@@ -172,6 +172,10 @@ Install the Git hooks once with `prek install`. They run the hooks in
 Commits; `prek.yml` runs the same hooks on every pull request. Run them from
 a feature branch: `no-commit-to-branch` fails on `main` by design.
 
+Lists sit one entry per line. Tombi (`tombi.toml`) formats TOML and keeps an
+array expanded when its last item has a trailing comma; ryl (`.ryl.toml`)
+forbids YAML flow sequences and mappings such as `[main]` or `{ os: ... }`.
+
 Run these checks before publishing workflow changes:
 
 ```bash

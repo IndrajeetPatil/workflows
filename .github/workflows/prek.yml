@@ -6,7 +6,8 @@ name: prek
 # so a hook that should never run is left out of the config, not skipped here.
 on:
   pull_request:
-    branches: [main]
+    branches:
+      - main
   workflow_call:
 
 permissions:
