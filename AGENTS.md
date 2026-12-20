@@ -130,6 +130,12 @@ custom checksum infrastructure for these extensions.
   in `cache-version`, and increment its static generation prefix only when all
   hard-only caches must be invalidated.
 
+- Only `prek.yml` and `prek-web-app.yml`, which install every hook, may keep
+  `j178/prek-action`'s cache enabled. Its key covers just the hook config and
+  runner image, so any other workflow that installs a subset of hooks sets
+  `cache: false`; otherwise its partial cache wins the shared key and the full
+  hook run rebuilds every environment on each pull request.
+
 - Set `cache: always` on every `setup-r-dependencies` step so the package
   cache is saved right after installation. The default `true` saves only when
   the whole job succeeds, so a failing check reinstalls every dependency on
