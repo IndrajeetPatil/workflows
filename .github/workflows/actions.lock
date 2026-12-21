@@ -40,15 +40,15 @@ workflows:
     '.github/workflows/e2e.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
-        - 'voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11'
+        - 'voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28'
     '.github/workflows/frontend-qa.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
-        - 'voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11'
+        - 'voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28'
     '.github/workflows/lighthouse.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
-        - 'voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11'
+        - 'voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28'
     '.github/workflows/lint.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'r-lib/actions@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05'
@@ -64,7 +64,7 @@ workflows:
     '.github/workflows/prek-web-app.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2'
-        - 'voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11'
+        - 'voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28'
     '.github/workflows/prek.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2'
@@ -234,9 +234,9 @@ dependencies:
             - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
             - 'quarto-dev/quarto-actions@8a96df13519ee81fd526f2dfca5962811136661b'
             - 'r-lib/actions@9f58233a78a2a9fd874714be10f8bba627233339'
-    'voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11':
-        ref: 'v1.22.1'
-        commit: 'sha1-12ac3887d08942687c0a9b09c59b320aacd7bf11'
+    'voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28':
+        ref: 'v1.23.1'
+        commit: 'sha1-18364cd6654b7cbd8e66ce9e864c858e19681f28'
         owner_id: 149750581
         repo_id: 1133264797
     'zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1':
