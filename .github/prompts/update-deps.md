@@ -37,8 +37,8 @@ a workflow interface or permissions.
   dependencies and is generated, not hand-edited.
 
 - Check the latest official `gh-actions-lock` release, keep
-  `ACTIONS_LOCK_VERSION` (and its archive checksums) in `Makefile` current, and
-  install that exact extension version.
+  `ACTIONS_LOCK_VERSION` (and its archive checksums) in `Makefile` and
+  `security.yml` current, and install that exact extension version.
 
 - After updating action refs to their latest supported full-SHA releases, run
   `make actions-lock`, review the complete lockfile diff, and keep inline

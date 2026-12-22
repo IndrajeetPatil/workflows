@@ -195,8 +195,9 @@ title-only changes are checked without rerunning heavier jobs.
 Use `prek.yml` when hooks need no project dependencies. It runs all configured
 hooks and fails if a hook modifies a file; leave hooks that should not run out
 of the caller's hook configuration instead of using `SKIP`. Hooks receive no
-GitHub token, so a hook that needs a tool, such as `gh actions-lock`, must
-install it without one.
+GitHub token, so hooks must install their tools without one and run only
+offline checks, such as `gh actions-lock --verify-local`; run checks that need
+the token, such as `gh actions-lock --verify`, in a separate workflow step.
 
 ## Web applications
 
