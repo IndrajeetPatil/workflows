@@ -16,8 +16,10 @@ check-actions-lock-version:
 	fi
 
 # Installs the pinned extension, after checking the release binary against its
-# pinned SHA-256, when it is missing or another version. Update the version
-# and every checksum together.
+# pinned SHA-256, when it is missing or another version. The release asset
+# downloads anonymously and `gh actions-lock --verify` checks actions.lock
+# offline, so neither needs a GitHub token. Update the version and every
+# checksum together.
 ACTIONS_LOCK_SHA256_linux-amd64 := 94009f287cfcc046ff371824824c203a8a44c981ca2dac344052744897c29c3a
 ACTIONS_LOCK_SHA256_linux-arm64 := b51f0ba96784950bf945272c7e0d3f9fb4c53d378b37070f8eb6cdbe71b190a8
 ACTIONS_LOCK_SHA256_darwin-amd64 := daed4b624525ca04e088e1310dd80e06a410116ece41554b9f1d582b93a2c909
@@ -30,8 +32,8 @@ actions-lock-install:
 		sha="$(ACTIONS_LOCK_SHA256_$(ACTIONS_LOCK_PLATFORM))"; \
 		[[ -n "$$sha" ]] || { echo "No pinned checksum for $(ACTIONS_LOCK_PLATFORM)." >&2; exit 1; }; \
 		mkdir -p "$(ACTIONS_LOCK_DIR)"; \
-		gh release download $(ACTIONS_LOCK_VERSION) --repo github/gh-actions-lock \
-			--pattern "$(ACTIONS_LOCK_PLATFORM)" --output "$(ACTIONS_LOCK_DIR)/gh-actions-lock" --clobber; \
+		curl -fsSL -o "$(ACTIONS_LOCK_DIR)/gh-actions-lock" \
+			"https://github.com/github/gh-actions-lock/releases/download/$(ACTIONS_LOCK_VERSION)/$(ACTIONS_LOCK_PLATFORM)"; \
 		echo "$$sha  $(ACTIONS_LOCK_DIR)/gh-actions-lock" | shasum -a 256 --check --quiet; \
 		chmod +x "$(ACTIONS_LOCK_DIR)/gh-actions-lock"; \
 		gh extension remove actions-lock >/dev/null 2>&1 || true; \

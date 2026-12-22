@@ -32,8 +32,10 @@ owned by `IndrajeetPatil`.
   from a caller workflow whose filename, job ID, and `name:` match the called
   reusable workflow. Neither sets `SKIP`: a hook that should not run is left out
   of that repository's hook config instead. Keep the two identical apart from
-  the Vite+ step and the web-app variant withholding `GH_TOKEN` from hooks that
-  run project code.
+  the Vite+ step. Neither passes `GH_TOKEN` or any other secret to hooks,
+  which run code the pull request controls; hooks that need a tool install it
+  without a token, such as from an anonymous release download verified
+  against a pinned SHA-256.
 
 - Keep the `quarto call axe` accessibility check in both presentation
   workflows on every pull request. It is skipped on pushes because callers'

@@ -69,12 +69,14 @@ jobs:
           persist-credentials: false
 
       # Installs zizmor from hash-locked wheels and annotates findings inline;
-      # results stay in the log rather than the code scanning tab.
+      # results stay in the log rather than the code scanning tab. The action
+      # uses the read-only token for online audits, which the token-less prek
+      # hook skips; keep its version in step with the hook in prek.toml.
       - name: Run zizmor
         uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           version: 1.33.1
-          inputs: .github/workflows/
+          inputs: .github/workflows/ .github/dependabot.yml
           persona: pedantic
           advanced-security: false
           annotations: true

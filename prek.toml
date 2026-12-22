@@ -27,7 +27,8 @@ id = "actionlint"
 repo = "https://github.com/zizmorcore/zizmor-pre-commit"
 rev = "c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8" # frozen: v1.33.1
 
-# Matches the pedantic audit in security.yml.
+# Matches the pedantic audit in security.yml, which also runs the online
+# audits that need a GitHub token; keep both zizmor versions in step.
 [[repos.hooks]]
 id = "zizmor"
 args = ["--pedantic"]
