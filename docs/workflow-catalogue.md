@@ -144,7 +144,7 @@ project types.
 |----------|-------------|--------|
 | [`check-link-rot.yaml`](../.github/workflows/check-link-rot.yaml) | Check for broken links using [lychee](https://github.com/lycheeverse/lychee) | — |
 | [`conventional-commits.yaml`](../.github/workflows/conventional-commits.yaml) | Check every pull-request commit and the pull-request title (the default squash subject) against [Conventional Commits](https://www.conventionalcommits.org) using the caller's `conventional-pre-commit` hook, plus `check-commit-trailers` on commits when configured | — |
-| [`prek.yml`](../.github/workflows/prek.yml) | Run every [prek](https://prek.j178.dev/) hook in the caller's config, with no `SKIP` list; fails if a hook would modify files | — |
+| [`prek.yml`](../.github/workflows/prek.yml) | Run every [prek](https://prek.j178.dev/) hook in the caller's config, with no `SKIP` list and without passing hooks a GitHub token; fails if a hook would modify files | — |
 
 Trigger `conventional-commits.yaml` on the `edited` pull-request activity as
 well, so a corrected title is re-checked. Keep it in its own caller workflow:
@@ -194,7 +194,10 @@ title-only changes are checked without rerunning heavier jobs.
 
 Use `prek.yml` when hooks need no project dependencies. It runs all configured
 hooks and fails if a hook modifies a file; leave hooks that should not run out
-of the caller's hook configuration instead of using `SKIP`.
+of the caller's hook configuration instead of using `SKIP`. Hooks receive no
+GitHub token, so hooks must install their tools without one and run only
+offline checks, such as `gh actions-lock --verify-local`; run checks that need
+the token, such as `gh actions-lock --verify`, in a separate workflow step.
 
 ## Web applications
 
@@ -230,4 +233,5 @@ Playwright configuration for `e2e.yaml` and `frontend-qa.yaml`).
 
 Web applications whose hooks execute project code or require locked
 dependencies should use `prek-web-app.yml`. It installs Vite+ and the frozen
-dependencies first and withholds the GitHub token from hooks.
+dependencies first and, like `prek.yml`, withholds the GitHub token from
+hooks.

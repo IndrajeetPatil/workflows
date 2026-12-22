@@ -41,7 +41,9 @@ It follows [GitHub's secure-use reference](https://docs.github.com/en/actions/re
   callers or other build inputs. Review format and verifier changes when
   updating the official lockfile generator.
 - Use `make actions-lock` to regenerate the lockfile while preserving full-SHA
-  workflow refs, and `make actions-lock-verify` to check the result.
+  workflow refs, and `make actions-lock-verify` to check the result online.
+  The prek hook runs the offline `make actions-lock-verify-local`, and the
+  security workflow runs the online check in CI.
 - The owner's repositories pin these first-party reusable workflows to the
   full commit SHA of a tagged GitHub release, with the release tag in an inline
   comment (`# vX.Y.Z`), matching the SHA-pinning policy for all external
@@ -89,9 +91,10 @@ It follows [GitHub's secure-use reference](https://docs.github.com/en/actions/re
 ## Security checks and repository settings
 
 - The standalone security workflow scans the complete Git history with
-  Gitleaks and runs zizmor in pedantic mode against every workflow. An active
-  default-branch ruleset requires both checks and requires changes to arrive
-  through a pull request.
+  Gitleaks, runs zizmor in pedantic mode against every workflow and the
+  Dependabot config, and verifies `actions.lock` online. An active
+  default-branch ruleset requires the Gitleaks and zizmor checks and requires
+  changes to arrive through a pull request.
 
 - The repository's Python and R workflows run dependency and project checks
   appropriate to those toolchains.
