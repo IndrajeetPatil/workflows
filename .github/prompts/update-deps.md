@@ -23,7 +23,7 @@ a workflow interface or permissions.
 | Third-party GitHub Actions | Every `uses:` line in `.github/workflows/` | `.github/workflows/actions.lock` and every use of the same action |
 | Transitive GitHub Actions | `.github/workflows/actions.lock` | The action version selected by each workflow |
 | Gitleaks | `GITLEAKS_VERSION` and `GITLEAKS_SHA256` in `security.yml` | The latest release archive from `gitleaks/gitleaks` |
-| zizmor | `version` in `security.yml` (`zizmor-action`) | The validation command in `AGENTS.md` and the `zizmor-pre-commit` rev in `prek.toml` |
+| zizmor | `ZIZMOR_VERSION` and `ZIZMOR_SHA256` in `security.yml` | The validation command in `AGENTS.md` and the `zizmor-pre-commit` rev in `prek.toml` |
 | conventional-pre-commit | Frozen `rev` commit SHA in `prek.toml` (`conventional-commits.yaml` reads each caller's `prek` configuration directly) | The latest release of `compilerla/conventional-pre-commit` |
 | prek | `minimum_prek_version` in `prek.toml`; `prek-version: latest-known` in `prek.yml` follows the `prek-action` pin | The latest `j178/prek` release |
 | prek hooks | Frozen `rev` commit SHAs in `prek.toml` | The latest release of each hook repository |
