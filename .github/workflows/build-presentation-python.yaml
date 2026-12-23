@@ -32,7 +32,7 @@ jobs:
           version: release
 
       - name: Setup Pandoc (latest)
-        uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        uses: r-lib/actions/setup-pandoc@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           pandoc-version: latest
 
@@ -45,7 +45,7 @@ jobs:
         run: uv sync --frozen --no-install-project --color=always
 
       - name: Install RevealJS accessibility extension
-        run: quarto add https://github.com/mcanouil/quarto-revealjs-a11y/archive/0e9f5bd1a38a62c68ff2d171492e430e56d1c0a3.zip --no-prompt # 0.4.1
+        run: quarto add https://github.com/mcanouil/quarto-revealjs-a11y/archive/0a567dcfe96fe7a7069dc342c62d3d8703f2fb6f.zip --no-prompt # 0.4.2
 
       - name: Install RevealJS read-aloud extension
         run: quarto add https://github.com/IndrajeetPatil/quarto-read-aloud/archive/68d867b978fab85cc6b949a8de5306434c16572d.zip --no-prompt # v0.3.1
@@ -81,7 +81,7 @@ jobs:
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
           include-hidden-files: true

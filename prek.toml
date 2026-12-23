@@ -1,4 +1,4 @@
-minimum_prek_version = "0.6.1"
+minimum_prek_version = "0.6.2"
 default_install_hook_types = [
   "pre-commit",
   "pre-push",
@@ -35,7 +35,7 @@ args = ["--pedantic"]
 
 [[repos]]
 repo = "https://github.com/rvben/rumdl-pre-commit"
-rev = "14c1b1b7aa21245e09a6dc92288a975e2c26071b" # frozen: v0.4.2
+rev = "1f6f8de598174a974d62541e46694dfa52d6b563" # frozen: v0.4.3
 
 [[repos.hooks]]
 id = "rumdl-check"
@@ -44,7 +44,7 @@ id = "rumdl-check"
 # item per line.
 [[repos]]
 repo = "https://github.com/tombi-toml/tombi-pre-commit"
-rev = "5cc0c4cc287dae6446dfa03319daaa93bce5568f" # frozen: v1.12.1
+rev = "cb4667e4c669d71ed8cc482417e73ee9a6983741" # frozen: v1.12.2
 
 [[repos.hooks]]
 id = "tombi-format"
