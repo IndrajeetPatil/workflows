@@ -45,7 +45,7 @@ jobs:
         run: uv sync --frozen --no-install-project --color=always
 
       - name: Install RevealJS accessibility extension
-        run: quarto add https://github.com/mcanouil/quarto-revealjs-a11y/archive/0a567dcfe96fe7a7069dc342c62d3d8703f2fb6f.zip --no-prompt # 0.4.2
+        run: quarto add https://github.com/mcanouil/quarto-revealjs-a11y/archive/952f9d9ed4ac02ddb87c37811e1b050c782b77a6.zip --no-prompt # 0.4.3
 
       - name: Install RevealJS read-aloud extension
         run: quarto add https://github.com/IndrajeetPatil/quarto-read-aloud/archive/68d867b978fab85cc6b949a8de5306434c16572d.zip --no-prompt # v0.3.1
