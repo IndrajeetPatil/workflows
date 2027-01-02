@@ -1,9 +1,10 @@
 name: Conventional Commits
 
-# Validates every commit on a pull request and its title (the default squash
-# subject) against Conventional Commits using the caller's prek configuration.
+# Validates every commit on a pull request, its title (the default squash
+# subject), and its body (the default squash body) against Conventional Commits,
+# commit trailers, and agent attribution using the caller's prek configuration.
 # Keep this separate from heavier QA: callers also trigger it on `edited`, so
-# a title change re-runs only this cheap check.
+# a title or body change re-runs only this cheap check.
 on:
   workflow_call:
 
@@ -46,13 +47,15 @@ jobs:
           # to rebuild every other hook on each run without saving them.
           cache: false
 
-      - name: Validate commit messages and title
+      - name: Validate commit messages, PR title, and PR body
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
           message="$RUNNER_TEMP/message"
+          body="$RUNNER_TEMP/pr-body.md"
           status=0
           if [[ -n "$BASE_SHA" ]]; then
             commits="$(git rev-list --reverse --end-of-options "${BASE_SHA}..${HEAD_SHA}")"
@@ -60,8 +63,12 @@ jobs:
             commits="$HEAD_SHA"
           fi
           has_trailer_hook=0
-          if grep -Eq '^[[:space:]]*id[[:space:]]*=[[:space:]]*"check-commit-trailers"' prek.toml 2>/dev/null; then
+          if grep -Eq '^[[:space:]]*id[[:space:]]*=[[:space:]]*["'\'']check-commit-trailers["'\'']' prek.toml 2>/dev/null; then
             has_trailer_hook=1
+          fi
+          has_deny_attribution_hook=0
+          if grep -Eq '^[[:space:]]*alias[[:space:]]*=[[:space:]]*["'\'']deny-agent-attribution["'\'']' prek.toml 2>/dev/null; then
+            has_deny_attribution_hook=1
           fi
 
           for commit in $commits; do
@@ -71,11 +78,28 @@ jobs:
             if [[ "$has_trailer_hook" -eq 1 ]]; then
               prek run check-commit-trailers --stage commit-msg --commit-msg-filename "$message" || status=1
             fi
+            if [[ "$has_deny_attribution_hook" -eq 1 ]]; then
+              prek run deny-agent-attribution --stage commit-msg --commit-msg-filename "$message" || status=1
+            fi
           done
 
           if [[ -n "$PR_TITLE" ]]; then
             echo "Checking pull request title"
             printf '%s\n' "$PR_TITLE" > "$message"
             prek run conventional-pre-commit --stage commit-msg --commit-msg-filename "$message" || status=1
+            if [[ "$has_deny_attribution_hook" -eq 1 ]]; then
+              prek run deny-agent-attribution --stage manual --files "$message" || status=1
+            fi
+          fi
+
+          if [[ -n "$PR_BODY" ]] && { [[ "$has_trailer_hook" -eq 1 ]] || [[ "$has_deny_attribution_hook" -eq 1 ]]; }; then
+            echo "Checking pull request body"
+            printf '%s\n' "$PR_BODY" > "$body"
+            if [[ "$has_trailer_hook" -eq 1 ]]; then
+              prek run check-commit-trailers --stage commit-msg --commit-msg-filename "$body" || status=1
+            fi
+            if [[ "$has_deny_attribution_hook" -eq 1 ]]; then
+              prek run deny-agent-attribution --stage manual --files "$body" || status=1
+            fi
           fi
           exit "$status"

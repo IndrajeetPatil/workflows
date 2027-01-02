@@ -143,7 +143,7 @@ project types.
 | Workflow | Description | Inputs / secrets |
 |----------|-------------|--------|
 | [`check-link-rot.yaml`](../.github/workflows/check-link-rot.yaml) | Check for broken links using [lychee](https://github.com/lycheeverse/lychee) | — |
-| [`conventional-commits.yaml`](../.github/workflows/conventional-commits.yaml) | Check every pull-request commit and the pull-request title (the default squash subject) against [Conventional Commits](https://www.conventionalcommits.org) using the caller's `conventional-pre-commit` hook, plus `check-commit-trailers` on commits when configured | — |
+| [`conventional-commits.yaml`](../.github/workflows/conventional-commits.yaml) | Check every pull-request commit, the pull-request title (the default squash subject), and the pull-request body against [Conventional Commits](https://www.conventionalcommits.org) using the caller's `conventional-pre-commit` hook, plus `check-commit-trailers` and `deny-agent-attribution` when configured | — |
 | [`prek.yml`](../.github/workflows/prek.yml) | Run every [prek](https://prek.j178.dev/) hook in the caller's config, with no `SKIP` list and without passing hooks a GitHub token; fails if a hook would modify files | — |
 
 Trigger `conventional-commits.yaml` on the `edited` pull-request activity as
@@ -185,12 +185,14 @@ repository with `air format . --check`; it does not rewrite files.
 
 `conventional-commits.yaml` validates every commit in the pull request and its
 title, which becomes the default squash commit subject, by running the
-`conventional-pre-commit` hook from the caller's `prek` configuration, and
-also runs `check-commit-trailers` on every pull-request commit when configured
-in `prek.toml`. Any project-specific options such as `--strict`, custom commit
-types, or trailer rules live in that hook configuration rather than workflow
-inputs. Call it on `edited` as well as the usual pull-request activities so
-title-only changes are checked without rerunning heavier jobs.
+`conventional-pre-commit` hook from the caller's `prek` configuration. When
+configured in `prek.toml`, it also runs `check-commit-trailers` on commits
+and the pull-request body, and `deny-agent-attribution` on commits, the
+pull-request title, and the pull-request body. Any project-specific options such
+as `--strict`, custom commit types, or trailer rules live in that hook
+configuration rather than workflow inputs. Call it on `edited` as well as the
+usual pull-request activities so title and body edits are checked without
+rerunning heavier jobs.
 
 Use `prek.yml` when hooks need no project dependencies. It runs all configured
 hooks and fails if a hook modifies a file; leave hooks that should not run out
