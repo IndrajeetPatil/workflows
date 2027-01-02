@@ -88,7 +88,7 @@ jobs:
             printf '%s\n' "$PR_TITLE" > "$message"
             prek run conventional-pre-commit --stage commit-msg --commit-msg-filename "$message" || status=1
             if [[ "$has_deny_attribution_hook" -eq 1 ]]; then
-              prek run deny-agent-attribution --stage manual --files "$message" || status=1
+              prek run deny-agent-attribution --stage commit-msg --commit-msg-filename "$message" || status=1
             fi
           fi
 
@@ -99,7 +99,7 @@ jobs:
               prek run check-commit-trailers --stage commit-msg --commit-msg-filename "$body" || status=1
             fi
             if [[ "$has_deny_attribution_hook" -eq 1 ]]; then
-              prek run deny-agent-attribution --stage manual --files "$body" || status=1
+              prek run deny-agent-attribution --stage commit-msg --commit-msg-filename "$body" || status=1
             fi
           fi
           exit "$status"
